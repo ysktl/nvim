@@ -598,166 +598,6 @@ return {
 			vim.g.mkdp_filetypes = { "markdown" }
 		end,
 	},
-
-	-- AI Coding
-	{
-		"olimorris/codecompanion.nvim",
-		version = "v17.33.0",
-		opts = {
-			language = "japanese",
-			display = {
-				chat = {
-					auto_scroll = false,
-					show_header_separator = true,
-				},
-			},
-		},
-		dependencies = {
-			"nvim-lua/plenary.nvim",
-		},
-		config = function()
-			require("codecompanion").setup()
-			vim.keymap.set(
-				{ "n", "v" },
-				"<leader>cc",
-				"<cmd>CodeCompanion<cr>",
-				{ noremap = true, silent = true, desc = "[CodeCompanion]: Companion" }
-			)
-			vim.keymap.set(
-				{ "n", "v" },
-				"<leader>ca",
-				"<cmd>CodeCompanionActions<cr>",
-				{ noremap = true, silent = true, desc = "[CodeCompanion]: Actions" }
-			)
-			vim.keymap.set(
-				{ "n", "v" },
-				"<leader>cd",
-				"<cmd>CodeCompanionChat Toggle<cr>",
-				{ noremap = true, silent = true, desc = "[CodeCompanion]: ChatToggle" }
-			)
-
-			-- Expand 'cc' into 'CodeCompanion' in the command line
-			vim.cmd([[cab cc CodeCompanion]])
-		end,
-	},
-	-- AI Agent
-	{
-		"folke/sidekick.nvim",
-		opts = {
-			-- add any options here
-			cli = {
-				mux = {
-					backend = "zellij",
-					enabled = true,
-				},
-			},
-		},
-		keys = {
-			{
-				"<tab>",
-				function()
-					-- if there is a next edit, jump to it, otherwise apply it if any
-					if not require("sidekick").nes_jump_or_apply() then
-						return "<Tab>" -- fallback to normal tab
-					end
-				end,
-				expr = true,
-				desc = "Goto/Apply Next Edit Suggestion",
-			},
-			{
-				"<c-.>",
-				function()
-					require("sidekick.cli").toggle()
-				end,
-				desc = "Sidekick Toggle",
-				mode = { "n", "t", "i", "x" },
-			},
-			{
-				"<leader>at",
-				function()
-					require("sidekick.cli").send({ msg = "{this}" })
-				end,
-				mode = { "x", "n" },
-				desc = "Send This",
-			},
-			{
-				"<leader>af",
-				function()
-					require("sidekick.cli").send({ msg = "{file}" })
-				end,
-				desc = "Send File",
-			},
-			{
-				"<leader>av",
-				function()
-					require("sidekick.cli").send({ msg = "{selection}" })
-				end,
-				mode = { "x" },
-				desc = "Send Visual Selection",
-			},
-			{
-				"<leader>ap",
-				function()
-					require("sidekick.cli").prompt()
-				end,
-				mode = { "n", "x" },
-				desc = "Sidekick Select Prompt",
-			},
-		},
-	},
-
-  -- OpenCode Agent
-  {
-    "nickjvandyke/opencode.nvim",
-    version = "*", -- Latest stable release
-    dependencies = {
-      {
-        -- `snacks.nvim` integration is recommended, but optional
-        ---@module "snacks" <- Loads `snacks.nvim` types for configuration intellisense
-        "folke/snacks.nvim",
-        optional = true,
-        opts = {
-          input = {}, -- Enhances `ask()`
-          picker = { -- Enhances `select()`
-            actions = {
-              opencode_send = function(...) return require("opencode").snacks_picker_send(...) end,
-            },
-            win = {
-              input = {
-                keys = {
-                  ["<leader>lh"] = { "[OpenCode] opencode_send", mode = { "n", "i" } },
-                },
-              },
-            },
-          },
-        },
-      },
-    },
-    config = function()
-      ---@type opencode.Opts
-      vim.g.opencode_opts = {
-        -- Your configuration, if any; goto definition on the type or field for details
-      }
-
-      vim.o.autoread = true -- Required for `opts.events.reload`
-
-      -- Recommended/example keymaps
-      vim.keymap.set({ "n", "x" }, "<leader>lo", function() require("opencode").ask("@this: ", { submit = true }) end, { desc = "[OpenCode] Ask opencode…" })
-      vim.keymap.set({ "n", "x" }, "<leader>ll", function() require("opencode").select() end,                          { desc = "[OpenCode] AExecute opencode action…" })
-      vim.keymap.set({ "n", "t" }, "<C-.>", function() require("opencode").toggle() end,                          { desc = "[OpenCode] AToggle opencode" })
-
-      vim.keymap.set({ "n", "x" }, "go",  function() return require("opencode").operator("@this ") end,        { desc = "[OpenCode] AAdd range to opencode", expr = true })
-      vim.keymap.set("n",          "goo", function() return require("opencode").operator("@this ") .. "_" end, { desc = "[OpenCode] AAdd line to opencode", expr = true })
-
-      vim.keymap.set("n", "<S-C-u>", function() require("opencode").command("session.half.page.up") end,   { desc = "[OpenCode] AScroll opencode up" })
-      vim.keymap.set("n", "<S-C-d>", function() require("opencode").command("session.half.page.down") end, { desc = "[OpenCode] AScroll opencode down" })
-
-      -- You may want these if you use the opinionated `<C-a>` and `<C-x>` keymaps above — otherwise consider `<leader>o…` (and remove terminal mode from the `toggle` keymap)
-      vim.keymap.set("n", "+", "<leader>lk", { desc = "[OpenCode] AIncrement under cursor", noremap = true })
-      vim.keymap.set("n", "-", "<leader>lj", { desc = "[OpenCode] ADecrement under cursor", noremap = true })
-    end,
-  },
-
   -- ハイライトのカラーリング
   {
     "y3owk1n/undo-glow.nvim",
@@ -985,5 +825,70 @@ return {
     },
     opts = {},
   },
+	-- AI Coding
+	{
+		"olimorris/codecompanion.nvim",
+		version = "v17.33.0",
+		opts = {
+			language = "japanese",
+			display = {
+				chat = {
+					auto_scroll = false,
+					show_header_separator = true,
+				},
+			},
+		},
+		dependencies = {
+			"nvim-lua/plenary.nvim",
+		},
+		config = function()
+			require("codecompanion").setup()
+			vim.keymap.set(
+				{ "n", "v" },
+				"<leader>cc",
+				"<cmd>CodeCompanion<cr>",
+				{ noremap = true, silent = true, desc = "[CodeCompanion]: Companion" }
+			)
+			vim.keymap.set(
+				{ "n", "v" },
+				"<leader>ca",
+				"<cmd>CodeCompanionActions<cr>",
+				{ noremap = true, silent = true, desc = "[CodeCompanion]: Actions" }
+			)
+			vim.keymap.set(
+				{ "n", "v" },
+				"<leader>cd",
+				"<cmd>CodeCompanionChat Toggle<cr>",
+				{ noremap = true, silent = true, desc = "[CodeCompanion]: ChatToggle" }
+			)
 
+			-- Expand 'cc' into 'CodeCompanion' in the command line
+			vim.cmd([[cab cc CodeCompanion]])
+		end,
+	},
+  -- Claude Code
+  {
+    "coder/claudecode.nvim",
+    dependencies = { "folke/snacks.nvim" },
+    config = true,
+    keys = {
+      { "<leader>a", nil, desc = "AI/Claude Code" },
+      { "<leader>ac", "<cmd>ClaudeCode<cr>", desc = "Toggle Claude" },
+      { "<leader>af", "<cmd>ClaudeCodeFocus<cr>", desc = "Focus Claude" },
+      { "<leader>ar", "<cmd>ClaudeCode --resume<cr>", desc = "Resume Claude" },
+      { "<leader>aC", "<cmd>ClaudeCode --continue<cr>", desc = "Continue Claude" },
+      { "<leader>am", "<cmd>ClaudeCodeSelectModel<cr>", desc = "Select Claude model" },
+      { "<leader>ab", "<cmd>ClaudeCodeAdd %<cr>", desc = "Add current buffer" },
+      { "<leader>as", "<cmd>ClaudeCodeSend<cr>", mode = "v", desc = "Send to Claude" },
+      {
+        "<leader>as",
+        "<cmd>ClaudeCodeTreeAdd<cr>",
+        desc = "Add file",
+        ft = { "NvimTree", "neo-tree", "oil", "minifiles", "netrw" },
+      },
+      -- Diff management
+      { "<leader>aa", "<cmd>ClaudeCodeDiffAccept<cr>", desc = "Accept diff" },
+      { "<leader>ad", "<cmd>ClaudeCodeDiffDeny<cr>", desc = "Deny diff" },
+    },
+  },
 }
