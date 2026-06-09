@@ -581,23 +581,6 @@ return {
 		end,
 	},
 
-	-- markdown-preview
-	{
-		"iamcco/markdown-preview.nvim",
-		cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
-		ft = { "markdown" },
-		keys = {
-			{
-				"<leader>mm",
-				":MarkdownPreview<CR>",
-				desc = "[MarkdownPreview]: markdownをブラウザで開く",
-			},
-		},
-		build = "cd app && yarn install",
-		init = function()
-			vim.g.mkdp_filetypes = { "markdown" }
-		end,
-	},
   -- ハイライトのカラーリング
   {
     "y3owk1n/undo-glow.nvim",
