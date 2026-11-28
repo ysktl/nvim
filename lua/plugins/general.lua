@@ -493,12 +493,20 @@ return {
 			-- add any options here
 		},
 		dependencies = {
-			-- if you lazy-load any plugin below, make sure to add proper `module="..."` entries
-			"MunifTanjim/nui.nvim",
-			-- OPTIONAL:
-			--   `nvim-notify` is only needed, if you want to use the notification view.
-			--   If not available, we use `mini` as the fallback
-			"rcarriga/nvim-notify",
+			{
+				"rcarriga/nvim-notify",
+				-- "stages" animation runs on coroutines; when a notification is
+				-- replaced quickly (LSP progress etc.) the coroutine is already
+				-- dead, causing "cannot resume dead coroutine".
+				-- Using "static" avoids coroutines in the animation entirely.
+				config = function()
+					require("notify").setup({
+						stages = "static",
+						render = "compact",
+						timeout = 3000,
+					})
+				end,
+			},
 		},
 		config = function()
 			require("noice").setup({
@@ -507,6 +515,15 @@ return {
 						["vim.lsp.util.convert_input_to_markdown_lines"] = true,
 						["vim.lsp.util.stylize_markdown"] = true,
 						["cmp.entry.get_documentation"] = true,
+					},
+					-- Suppress the rapid-fire $/progress notifications from tsserver
+					-- (ProjectLoadingStart/Finish) that trigger the dead-coroutine race.
+					progress = {
+						enabled = true,
+						format = "lsp_progress",
+						format_done = "lsp_progress_done",
+						throttle = 1000 / 30,
+						view = "mini",
 					},
 				},
 				presets = {
