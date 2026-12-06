@@ -115,7 +115,7 @@ return {
 			"rafamadriz/friendly-snippets",
 		},
 		config = function()
-			local ls = require("luasnip")
+			require("luasnip")
 			require("luasnip.loaders.from_lua").lazy_load({
 				paths = "~/.config/nvim/lua/snippets",
 			})
