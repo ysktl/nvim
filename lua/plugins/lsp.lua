@@ -121,17 +121,17 @@ return {
 			local capabilities = blink.get_lsp_capabilities()
 
 			-- on_attach
-			function on_attach(on_attach)
+			local function on_attach(callback)
 				vim.api.nvim_create_autocmd("LspAttach", {
 					callback = function(args)
 						local buffer = args.buf
 						local client = vim.lsp.get_client_by_id(args.data.client_id)
-						on_attach(client, buffer)
+						callback(client, buffer)
 					end,
 				})
 			end
 
-			on_attach(function(client, buffer)
+			on_attach(function(_client, _buffer)
 				-- on_attach 共通設定
 			end)
 

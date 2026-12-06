@@ -1,0 +1,30 @@
+name: lua
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lua-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: syntax and lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: leafo/gh-actions-lua@v13.1.0
+        with:
+          luaVersion: "luajit-2.1"
+      - uses: leafo/gh-actions-luarocks@v6.1.1
+      - run: luarocks install luacheck
+      - name: Syntax check
+        run: lua .github/scripts/check-syntax.lua $(git ls-files '*.lua')
+      - name: Lint
+        run: luacheck $(git ls-files '*.lua')
