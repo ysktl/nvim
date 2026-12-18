@@ -1,31 +1,31 @@
 return {
-  -- tree-sitter-manager
-  {
-    "romus204/tree-sitter-manager.nvim",
-    dependencies = {}, -- tree-sitter CLI must be installed system-wide
-    config = function()
-      require("tree-sitter-manager").setup({
-        -- Default Options
-        -- ensure_installed = {}, -- list of parsers to install at the start of a neovim session. If set to "all", install all parsers.
-        -- border = nil, -- border style for the window (e.g. "rounded", "single"), if nil, use the default border style defined by 'vim.o.winborder'. See :h 'winborder' for more info.
-        -- auto_install = false, -- if enabled, install missing parsers when editing a new file
-        -- highlight = true, -- treesitter highlighting is enabled by default
-        -- languages = {}, -- override or add new parser sources
-        languages = {
-          cpp = {
-            install_info = {
-              url = "https://github.com/myfork/tree-sitter-cpp",
-              revision = "abc1234",
-              -- Use the query files that ship with the forked repo instead of
-              -- the bundled queries. The parser's queries/ directory is copied
-              -- automatically during installation.
-              use_repo_queries = true,
-            },
-          },
-        },
-      })
-    end
-  },
+	-- tree-sitter-manager
+	{
+		"romus204/tree-sitter-manager.nvim",
+		dependencies = {}, -- tree-sitter CLI must be installed system-wide
+		config = function()
+			require("tree-sitter-manager").setup({
+				-- Default Options
+				-- ensure_installed = {}, -- list of parsers to install at the start of a neovim session. If set to "all", install all parsers.
+				-- border = nil, -- border style for the window (e.g. "rounded", "single"), if nil, use the default border style defined by 'vim.o.winborder'. See :h 'winborder' for more info.
+				-- auto_install = false, -- if enabled, install missing parsers when editing a new file
+				-- highlight = true, -- treesitter highlighting is enabled by default
+				-- languages = {}, -- override or add new parser sources
+				languages = {
+					cpp = {
+						install_info = {
+							url = "https://github.com/myfork/tree-sitter-cpp",
+							revision = "abc1234",
+							-- Use the query files that ship with the forked repo instead of
+							-- the bundled queries. The parser's queries/ directory is copied
+							-- automatically during installation.
+							use_repo_queries = true,
+						},
+					},
+				},
+			})
+		end,
+	},
 	-- Linter
 	{
 		"stevearc/conform.nvim",
@@ -276,14 +276,13 @@ return {
 				capabilities = capabilities,
 			}
 			vim.lsp.enable("markdown_oxide")
-
-    end
+		end,
 	},
 
 	{
 		"saghen/blink.nvim",
 		build = "cargo build --release",
-    dependencies = { "saghen/blink.lib" },
+		dependencies = { "saghen/blink.lib" },
 		opts = {
 			keymap = { preset = "super-tab" },
 
@@ -295,8 +294,8 @@ return {
 			completion = { documentation = { auto_show = true } },
 
 			fuzzy = { implementation = "prefer_rust_with_warning" },
-      chartoggle = { enabled = true },
-      tree = { enabled = true },
+			chartoggle = { enabled = true },
+			tree = { enabled = true },
 		},
 		opts_extend = { "sources.default" },
 	},
@@ -327,11 +326,32 @@ return {
 		end,
 	},
 
-  -- Typescript
-  {
-    "pmizio/typescript-tools.nvim",
-    dependencies = { "nvim-lua/plenary.nvim", "neovim/nvim-lspconfig" },
-    opts = {},
-  },
+	-- Typescript
+	{
+		"pmizio/typescript-tools.nvim",
+		dependencies = { "nvim-lua/plenary.nvim", "neovim/nvim-lspconfig" },
+		opts = {},
+	},
 
+	-- Lean
+	{
+		"Julian/lean.nvim",
+		event = { "BufReadPre *.lean", "BufNewFile *.lean" },
+
+		dependencies = {
+			-- optional dependencies:
+
+			-- 'nvim-telescope/telescope.nvim', -- for Lean-specific pickers
+			-- 'andymass/vim-matchup',          -- for enhanced % motion behavior
+			-- 'andrewradev/switch.vim',        -- for switch support
+			-- 'tomtom/tcomment_vim',           -- for commenting
+		},
+
+		init = function()
+			---@type lean.Config
+			vim.g.lean_config = { -- see the manual for full configuration options
+				mappings = true,
+			}
+		end,
+	},
 }
