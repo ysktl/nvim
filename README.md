@@ -13,7 +13,7 @@
 | フォーマット | conform.nvim（保存時に自動整形） |
 | ファイル操作 | oil.nvim、snacks.nvim（explorer / picker） |
 | Git | gitsigns、vim-fugitive、diffview、gitgraph、blame.nvim |
-| UI | lualine、bufferline（タブ表示）、noice + nvim-notify、nvim-scrollbar、tiny-inline-diagnostic |
+| UI | lualine、bufferline（タブ表示）、noice + nvim-notify、nvim-scrollbar、tiny-inline-diagnostic、trouble.nvim |
 | その他 | flash.nvim、nvim-surround、nvim-autopairs、emmet-vim、undo-glow、no-neck-pain、tagbar、nvim-dap-ui |
 
 ### ディレクトリ構成
@@ -127,6 +127,9 @@ Leader キーは `<Space>` です。
 | Normal | `<Leader>lr` | 参照一覧 |
 | Normal | `<Leader>li` | 実装へ移動 |
 | Normal | `<Leader>e` | カーソル下の診断を表示 |
+| Normal | `<Leader>xx` / `<Leader>xX` | Trouble で全診断 / 現在のバッファの診断一覧 |
+| Normal | `<Leader>xl` / `<Leader>xq` | Trouble で location list / quickfix list |
+| Normal | `<Leader>cs` / `<Leader>cl` | Trouble でドキュメントシンボル / LSP 定義・参照など |
 | Insert | `<Tab>` | 補完メニューの確定（blink `super-tab`）、メニューが無ければ Copilot の候補を確定 |
 | Insert | `<M-]>` / `<M-[>` | Copilot の次 / 前の候補 |
 | Insert | `<C-e>` | Emmet の展開 |

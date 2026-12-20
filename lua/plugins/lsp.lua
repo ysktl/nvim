@@ -26,7 +26,7 @@ return {
 					python = { "isort", "black" },
 
 					-- Golang
-					golang = { "gofmt", "goimports" },
+					go = { "gofmt", "goimports" },
 
 					-- Rust
 					rust = { "rustfmt", lsp_format = "fallback" },
