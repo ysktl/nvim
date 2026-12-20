@@ -832,7 +832,45 @@ return {
 		"olimorris/codecompanion.nvim",
 		version = "v17.33.0",
 		opts = {
-			language = "japanese",
+			opts = {
+				language = "Japanese",
+			},
+			adapters = {
+				acp = {
+					-- v17 には kiro アダプタが無いので goose を土台に定義する (v18.6.0 で本体に入る)
+					kiro = function()
+						return require("codecompanion.adapters").extend("goose", {
+							name = "kiro",
+							formatted_name = "Kiro",
+							commands = { default = { "kiro-cli", "acp" } },
+							handlers = {
+								-- 認証は `kiro-cli login` で済ませておく
+								auth = function()
+									return true
+								end,
+							},
+						})
+					end,
+					-- ACP ブリッジ: npm i -g @agentclientprotocol/claude-agent-acp
+					claude_code = function()
+						local adapter = require("codecompanion.adapters").extend("claude_code", {
+							commands = { default = { "claude-agent-acp" } },
+							handlers = {
+								-- 認証は claude CLI のログイン情報を使う (OAuth トークン不要)
+								auth = function()
+									return true
+								end,
+							},
+						})
+						-- 未設定の CLAUDE_CODE_OAUTH_TOKEN が変数名のまま偽トークンとして渡るのを防ぐ
+						adapter.env = nil
+						return adapter
+					end,
+				},
+			},
+			strategies = {
+				chat = { adapter = "kiro" },
+			},
 			display = {
 				chat = {
 					auto_scroll = false,
@@ -843,8 +881,8 @@ return {
 		dependencies = {
 			"nvim-lua/plenary.nvim",
 		},
-		config = function()
-			require("codecompanion").setup()
+		config = function(_, opts)
+			require("codecompanion").setup(opts)
 			vim.keymap.set(
 				{ "n", "v" },
 				"<leader>cc",
