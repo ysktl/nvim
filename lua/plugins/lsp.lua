@@ -271,6 +271,27 @@ return {
 			}
 			vim.lsp.enable("bashls")
 
+			-- GitHub Copilot (textDocument/inlineCompletion)
+			-- サーバー: npm i -g @github/copilot-language-server / 初回は :LspCopilotSignIn
+			vim.lsp.config.copilot = {
+				settings = { telemetry = { telemetryLevel = "off" } },
+			}
+			vim.lsp.enable("copilot")
+			vim.lsp.inline_completion.enable()
+
+			-- blink のメニューが出ていない時の <Tab> はここに fallback する
+			vim.keymap.set("i", "<Tab>", function()
+				if not vim.lsp.inline_completion.get() then
+					return "<Tab>"
+				end
+			end, { expr = true, desc = "[Copilot]: インライン補完を確定" })
+			vim.keymap.set("i", "<M-]>", function()
+				vim.lsp.inline_completion.select({ count = 1 })
+			end, { desc = "[Copilot]: 次の候補" })
+			vim.keymap.set("i", "<M-[>", function()
+				vim.lsp.inline_completion.select({ count = -1 })
+			end, { desc = "[Copilot]: 前の候補" })
+
 			-- Markdown LSP (markdown-oxide)
 			vim.lsp.config.markdown_oxide = {
 				capabilities = capabilities,
