@@ -41,7 +41,7 @@
 | git | lazy.nvim とプラグインの取得、Git 連携 |
 | Nerd Font | アイコン表示 |
 | tree-sitter CLI | tree-sitter-manager.nvim によるパーサのビルド |
-| cargo (Rust) | blink のビルド（`cargo build --release`） |
+| cargo (Rust) | blink.cmp の fuzzy matcher と blink.nvim のビルド |
 | make / C コンパイラ | LuaSnip の `install_jsregexp` |
 | ripgrep / fd | snacks.nvim の grep・ファイル検索 |
 
@@ -188,3 +188,7 @@ Leader キーは `<Space>` です。
 | `all.lua` | `hello` | `Hello, world!` |
 | `all.lua` | `todo` | `// TODO: ` |
 | `javascript.lua` | `log` | `console.log();` |
+
+## ライセンス
+
+[MIT No Attribution](LICENSE)
