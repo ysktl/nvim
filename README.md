@@ -86,7 +86,6 @@
 | Ansible | ansible-lint |
 | HTML / CSS | js-beautify（html-beautify / css-beautify） |
 | JS / TS / JSON / Astro | biome、prettierd、prettier |
-| Deno | deno fmt |
 | Markdown | markdownlint-cli2 |
 | SQL | sqlfmt、sqruff |
 | PostgreSQL | pg_format |

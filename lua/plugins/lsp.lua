@@ -63,9 +63,6 @@ return {
 					typescriptreact = js_formatters,
 					astro = js_formatters,
 
-					-- Deno
-					deno = { "deno_fmt" },
-
 					-- Markdown
 					markdown = { "markdownlint-cli2" },
 
