@@ -82,15 +82,6 @@ vim.opt.wildmenu = true
 -- Neovim 用（ターミナルタイトルを変更しない）
 vim.opt.title = false
 
--- ヤンクのハイライト
-vim.api.nvim_set_hl(0, "YankHighlight", { bg = "#E3CC00" })
-vim.api.nvim_create_autocmd("TextYankPost", {
-  pattern = "*",
-  callback = function()
-    vim.highlight.on_yank({ higroup = 'YankHighlight', timeout = 200 })
-  end,
-})
-
 -- 自動で改行コードを修正
 vim.opt.fixendofline = true
 vim.opt.endofline = true
